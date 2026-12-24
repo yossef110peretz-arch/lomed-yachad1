@@ -575,6 +575,21 @@ async function refresh(){
   learned = await count('get') || learned; showCount();
 }
 
+/* כפתור הוואטסאפ: בטלפון אנדרואיד פותח את האפליקציה ישירות, בלי לעבור דרך דף שמבקש ברקוד.
+   במחשב, שם וואטסאפ תמיד מבקש ברקוד, הכפתור מציג את המספר ומעתיק אותו. */
+const wa = document.querySelector('.buy a[href^="https://wa.me"]');
+if (wa){
+  const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 0;
+  const android = /Android/.test(ua) || (touch && /Linux/.test(ua)), ios = /iPhone|iPad|iPod/.test(ua) || (touch && /Macintosh/.test(ua));
+  if (android && !/FBAN|FBAV|Instagram/.test(ua)){
+    const u = new URL(wa.href);
+    wa.href = `intent://send?phone=${u.pathname.slice(1)}&text=${encodeURIComponent(u.searchParams.get('text'))}#Intent;scheme=whatsapp;S.browser_fallback_url=${encodeURIComponent(u.href)};end`;
+  } else if (!android && !ios){
+    wa.textContent = 'וואטסאפ: 052-7722657';
+    wa.onclick = async e => { e.preventDefault(); try { await navigator.clipboard.writeText('0527722657'); toast('המספר הועתק. שלחו הודעה מהטלפון'); } catch(x){ toast('שלחו הודעה מהטלפון למספר 052-7722657'); } };
+  }
+}
+
 const HOME = location.href.split('#')[0].split('?')[0];
 async function send(text){
   if (navigator.share){ try { await navigator.share({text}); } catch(e){} }
