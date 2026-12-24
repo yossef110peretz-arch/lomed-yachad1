@@ -247,7 +247,6 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
   <div class="wrap">
     <a href="#" class="back">חזרה</a>
     <span id="readerPos"></span>
-    <button id="listen" hidden>השמעה</button>
     <div class="meter"><i id="meter2"></i></div>
   </div>
 </div>
@@ -534,32 +533,14 @@ if (SITE.bio){ $('who').hidden = false; $('who').innerHTML = `${SOUL.photo ? `<i
 /* ===== מסך אחד בכל פעם ===== */
 function route(){
   const id = location.hash.slice(1), el = id && $('main').querySelector(':scope > #' + CSS.escape(id));
-  hush();
   document.body.classList.toggle('reading', !!el); $('reader').hidden = !el;
   [...$('main').children].forEach(x => x.classList.toggle('now', x === el));
   if (!el){ if (id === 'memorial') $('memorial').scrollIntoView(); return; }
   const i = items.findIndex(x => x.id === id);
   $('readerPos').textContent = i >= 0 && i < 5 ? `${i+1} מתוך 5` : '';
-  $('listen').hidden = !voice() || id === 'done' || id === 'name';
   scrollTo({top:0, behavior:'instant'});
 }
 addEventListener('hashchange', route);
-
-/* ===== השמעה בקול, אם בטלפון יש קול בעברית ===== */
-const TTS = window.speechSynthesis;
-const voice = () => TTS && TTS.getVoices().find(v => /^(he|iw)/i.test(v.lang));
-let talk = 0;
-function hush(){ talk++; if (TTS) TTS.cancel(); $('listen').textContent = 'השמעה'; }
-$('listen').onclick = () => {
-  if ($('listen').textContent !== 'השמעה') return hush();
-  hush(); const me = ++talk, el = $('main').querySelector('.now'); if (!el) return;
-  const text = [...el.querySelectorAll('h2,h3,.easy,.deep p,.act,.src,.t,blockquote')].filter(x => !x.closest('details:not([open])')).map(x => x.innerText).join('. ').replace(/[\u0591-\u05af]/g,'').replace(/ה׳/g,'השם').replace(/\s+/g,' ');
-  const parts = text.match(/[^.?!:]+[.?!:]*/g) || []; $('listen').textContent = 'עצירה';
-  const say = i => { if (me !== talk) return; if (i >= parts.length) return hush();
-    const u = new SpeechSynthesisUtterance(parts[i]); u.lang = 'he-IL'; u.voice = voice(); u.rate = .92; u.onend = u.onerror = () => say(i+1); TTS.speak(u); };
-  say(0);
-};
-if (TTS) TTS.addEventListener('voiceschanged', () => { const e = $('main').querySelector('.now'); if (e) $('listen').hidden = !voice() || e.id === 'done' || e.id === 'name'; });
 
 /* ===== כמה למדו היום. נשלח רק מספר, בלי שם ובלי פרטים. אם השירות לא זמין, השורה פשוט לא מופיעה ===== */
 const COUNT = 'https://abacus.jasoncameron.dev/';
