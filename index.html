@@ -565,15 +565,20 @@ if (TTS) TTS.addEventListener('voiceschanged', () => { const e = $('main').query
 const COUNT = 'https://abacus.jasoncameron.dev/';
 async function count(kind){
   if (location.protocol !== 'https:') return 0;
-  try { const r = await fetch(`${COUNT}${kind}/${SITE.id}/${key(today)}`, {cache:'no-store', referrerPolicy:'no-referrer'}); return r.ok ? (await r.json()).value || 0 : 0; } catch(e){ return 0; }
+  try { const r = await fetch(`${COUNT}${kind}/${SITE.id}/${key(today)}`, {cache:'no-store'}); return r.ok ? (await r.json()).value || 0 : 0; } catch(e){ return 0; }
 }
 let learned = 0;
 function showCount(){ document.querySelectorAll('.count').forEach(x => { x.hidden = !learned; x.textContent = learned === 1 ? 'לומד אחד למד היום' : `${learned} לומדים למדו היום`; }); }
+let sending = false;
 async function joined(){
-  if (store.get('counted','') === key(today)) return;
-  store.set('counted', key(today)); learned = await count('hit') || learned; showCount();
+  if (sending || store.get('counted','') === key(today)) return;
+  sending = true; const k = key(today), n = await count('hit'); sending = false;
+  if (n){ store.set('counted', k); learned = n; showCount(); }
 }
-async function refresh(){ learned = await count('get'); showCount(); }
+async function refresh(){
+  if ((log[key(today)] || []).length) await joined();
+  learned = await count('get') || learned; showCount();
+}
 
 const HOME = location.href.split('#')[0].split('?')[0];
 async function send(text){
@@ -616,7 +621,7 @@ addEventListener('appinstalled', () => { $('install').hidden = true; toast('הא
 $('install').onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $('install').hidden = true; };
 
 paint(); size(fs); soul(); sky(); render(); refresh();
-function tick(){ const t = noon(new Date()); if (+t !== +today){ today = t; offset = 0; soul(); render(); refresh(); } sky(); }
+function tick(){ const t = noon(new Date()); if (+t !== +today){ today = t; offset = 0; learned = 0; soul(); render(); refresh(); } sky(); }
 setInterval(tick, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
