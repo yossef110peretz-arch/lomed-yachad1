@@ -188,6 +188,11 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .life dl{margin:1.4rem 0 0;border-top:1px solid var(--line)}
 .life dl div{display:grid;grid-template-columns:4.5rem 1fr;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .life dt{font:800 1.2rem/1.5 var(--serif);color:var(--blue)}.life dd{margin:0}
+.candle.book{width:96px}.closing .candle.book{width:130px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;background:#0b1f3a;padding:.5rem}
+.pick a{color:#fff;text-decoration:none;text-align:center;font-weight:700;min-height:46px;display:grid;place-items:center;border-radius:9px;border:1px solid #ffffff40}
+.pick a[aria-current]{background:#fff;color:#0e2747}
+.reading .pick{display:none}
 .givers{border-block:3px solid var(--sun);padding:1.2rem .25rem;text-align:center}
 .givers[hidden]{display:none}
 .givers b{display:block;font:800 1.55rem/1.3 var(--serif);margin:.15rem 0 .4rem;text-wrap:balance}
@@ -234,10 +239,10 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
         <button id="theme" aria-label="מעבר בין מצב בהיר לכהה"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
       </div>
     </div>
-    <section class="soul" aria-label="לעילוי נשמת">
+    <section class="soul" aria-label="ההקדשה">
       <div class="pic" id="pic"><svg class="candle" viewBox="0 0 48 84" aria-hidden="true"><ellipse class="glow" cx="24" cy="24" rx="23" ry="23" fill="#f0c23b"/><path class="flame" d="M24 4c7 10 10 15 10 21a10 10 0 0 1-20 0c0-6 3-11 10-21z" fill="#f0c23b"/><path class="flame" d="M24 17c3 5 4.500 7 4.500 10a4.500 4.500 0 0 1-9 0c0-3 1.500-5 4.500-10z" fill="#fff"/><path d="M24 34v7" stroke="#14233a" stroke-width="2"/><path d="M9 40h30v36a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#fff"/><path d="M9 52h30" stroke="#1a5ca6" stroke-width="3"/><path d="M9 58h30" stroke="#1a5ca6"/></svg></div>
       <div>
-        <p>הלימוד לעילוי נשמת</p>
+        <p id="lead"></p>
         <h1 id="soulName"></h1>
         <p id="soulDay"></p>
       </div>
@@ -397,10 +402,16 @@ const hm = t => TF.format(t);
 /* ===== ההנצחה. כדי להתאים את האתר למשפחה אחרת, משנים רק כאן ===== */
 const SITE = {"id": "lomed-yachad1", "soul": {"name": "יוסף פרץ בר עיישה ז״ל", "first": "יוסף", "day": 25, "month": "Kislev"}, "givers": {"names": "נטלי ויוסף פרץ ומשפחותם", "wish": "שיזכו לאורה ושמחה, ששון ויקר, לנחת מהילדים ולפרנסה בשפע."}, "bio": null};
 const SOUL = SITE.soul;
+/* סוג ההקדשה: לעילוי נשמה (ברירת המחדל), refua לרפואה, hatzlacha להצלחה */
+const LIVING = !!SITE.kind, LEAD = SITE.kind === 'refua' ? 'לרפואת' : LIVING ? 'להצלחת' : 'לעילוי נשמת';
+const NAMET = LIVING ? 'תהילים לפי השם' : SOUL.f ? 'לימוד לזכרה' : 'לימוד לזכרו';
+if (LIVING) document.querySelector('#pic').innerHTML = '<svg class="candle book" viewBox="0 0 84 76" aria-hidden="true"><circle class="glow" cx="42" cy="28" r="27" fill="#f0c23b"/><circle cx="42" cy="28" r="14" fill="#f0c23b"/><path d="M42 40C31 32 17 30 4 31v36c13-1 27 1 38 8 11-7 25-9 38-8V31c-13-1-27 1-38 9z" fill="#fff"/><path d="M42 40v35" stroke="#1a5ca6" stroke-width="2.500"/><path d="M12 42c8 0 15 1 22 5M12 51c8 0 15 1 22 5M72 42c-8 0-15 1-22 5M72 51c-8 0-15 1-22 5" stroke="#1a5ca6" stroke-width="1.800" fill="none"/></svg>';
+document.getElementById('lead').textContent = 'הלימוד ' + LEAD;
 function yahrzeit(from){
   for (let i = 0; i < 400; i++){ const d = noon(from, i), h = heb(d); if (h.day === SOUL.day && h.month === SOUL.month) return [d, i]; }
 }
 function soul(){
+  if (LIVING){ $('soulName').textContent = SOUL.name; $('soulDay').textContent = SOUL.line; return; }
   const [d, left] = yahrzeit(today), g = d.toLocaleDateString('he-IL', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const hd = `${geresh(letters(SOUL.day))} ב${MONTHS[SOUL.month]}`;
   $('soulName').textContent = SOUL.name;
@@ -411,7 +422,7 @@ function soul(){
 function nameLetters(){
   const AB = 'אבגדהוזחטיכלמנסעפצקרשת', F = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
   const part = w => [...w].map(c => { const i = AB.indexOf(F[c] || c); return `<details class="psalm"><summary>אות ${F[c] || c}</summary><p class="src nikud">${DATA.th[118].slice(i*8, i*8+8).map((x,k) => `<span class="v">${letters(i*8+k+1)}</span>${esc(x)}`).join(' ')}</p></details>`; }).join('');
-  return `<article class="study" id="name"><h2>לימוד ${SOUL.f ? 'לזכרה' : 'לזכרו'}</h2><p class="ref">תהילים פרק קיט, לפי אותיות השם</p><p class="easy">נוהגים לומר פסוקים שמתחילים באותיות שמו של הנפטר, ואחריהם את אותיות המילה "נשמה". מתאים במיוחד ליום האזכרה ולעלייה לקבר.</p><h3>${SOUL.first}</h3>${part(SOUL.first)}<h3>נשמה</h3>${part('נשמה')}</article>`;
+  return `<article class="study" id="name"><h2>${NAMET}</h2><p class="ref">תהילים פרק קיט, לפי אותיות השם</p><p class="easy">${SITE.kind === 'refua' ? 'נוהגים לומר לרפואת חולה את הפסוקים שמתחילים באותיות שמו, ואחריהם את האותיות של "קרע שטן".' : LIVING ? 'פסוקי תהילים שמתחילים באותיות השם, לברכה ולהצלחה.' : 'נוהגים לומר פסוקים שמתחילים באותיות שמו של הנפטר, ואחריהם את אותיות המילה "נשמה". מתאים במיוחד ליום האזכרה ולעלייה לקבר.'}</p>${[...(SOUL.letters || [SOUL.first]), ...(SITE.kind === 'refua' ? ['קרע','שטן'] : LIVING ? [] : ['נשמה'])].map(w => `<h3>${w}</h3>${part(w)}`).join('')}</article>`;
 }
 
 /* ===== מצב ===== */
@@ -509,7 +520,7 @@ function render(){
     <h2>${esc(x.name)}</h2><p class="ref">${esc(x.ref)}</p>${x.title ? `<h3>${esc(x.title)}</h3>` : ''}${x.html}
     <div class="foot"><button class="finish" data-id="${x.id}"></button><button class="share" data-id="${x.id}">שיתוף</button></div></article>`;
   $('main').innerHTML = items.filter(x => x.id !== 'tehillim').map(card).join('')
-    + (() => { const b = BLESS[d.getDay()]; return `<section class="closing" id="done">${CANDLE}<h2>יישר כוח!</h2><p>סיימת את הלימוד להיום. יהי הלימוד לעילוי נשמת ${esc(SOUL.name)}.</p><p class="count" hidden></p>${GIVERS && `<div class="givers">${GIVERS}</div>`}<button data-send>שליחה לקבוצת המשפחה</button><p class="src nikud">${esc(DATA.th[b[0]-1][b[1]-1])}</p><small>תהילים ${letters(b[0])}, ${letters(b[1])}</small><br><a class="home" href="#">חזרה לעמוד הראשי</a></section>`; })()
+    + (() => { const b = BLESS[d.getDay()]; return `<section class="closing" id="done">${CANDLE}<h2>יישר כוח!</h2><p>סיימת את הלימוד להיום. יהי הלימוד ${LEAD} ${esc(SOUL.name)}.</p><p class="count" hidden></p>${GIVERS && `<div class="givers">${GIVERS}</div>`}<button data-send>שליחה לקבוצת המשפחה</button><p class="src nikud">${esc(SITE.verse ? SITE.verse[0] : DATA.th[b[0]-1][b[1]-1])}</p><small>${SITE.verse ? SITE.verse[1] : `תהילים ${letters(b[0])}, ${letters(b[1])}`}</small><br><a class="home" href="#">חזרה לעמוד הראשי</a></section>`; })()
     + card(items[5]) + nameLetters() + life();
   marks(); showCount(); route();
 }
@@ -517,7 +528,7 @@ function marks(){
   const done = log[key(noon(today, offset))] || [], core = items.slice(0,5), did = core.filter(x => done.includes(x.id)).length;
   const row = x => `<li class="${done.includes(x.id) ? 'done' : ''}"><a href="#${x.id}"><span class="tick">${TICK}</span><span><b>${esc(x.name)}${done.includes(x.id) ? '<span class="skip"> הושלם</span>' : ''}</b><small>${esc(x.title || x.ref)}</small></span></a></li>`;
   $('plan').innerHTML = core.map(row).join('');
-  $('more').innerHTML = row(items[5]) + `<li><a href="#name"><span></span><span><b>לימוד ${SOUL.f ? 'לזכרה' : 'לזכרו'}</b><small>תהילים לפי אותיות השם ${SOUL.first}</small></span></a></li>`;
+  $('more').innerHTML = row(items[5]) + `<li><a href="#name"><span></span><span><b>${NAMET}</b><small>תהילים לפי אותיות השם ${SOUL.first}</small></span></a></li>`;
   document.querySelectorAll('.finish').forEach(b => { const on = done.includes(b.dataset.id); b.setAttribute('aria-pressed', on); const n = core.findIndex(x => x.id === b.dataset.id); b.textContent = on ? 'הושלם' : n >= 0 && n < 4 ? 'סיימתי, ללימוד הבא' : 'סיימתי ללמוד'; });
   $('meter').style.width = $('meter2').style.width = did/core.length*100 + '%';
   const nx = core.find(x => !done.includes(x.id));
@@ -594,7 +605,7 @@ async function send(text){
 }
 function sendDay(){
   const L = build(today), g = L[3];
-  send(`הלימוד היומי לעילוי נשמת ${SOUL.name}${SITE.givers ? '\nולהצלחת ' + SITE.givers.names : ''}\n${hebText(today)}\n\n*${g.title}*\n${g.share.split('\n\n')[0]}\n\nללימוד המלא, בערך 5 דקות:\n${HOME}`);
+  send(`הלימוד היומי ${LEAD} ${SOUL.name}${SITE.givers ? '\nולהצלחת ' + SITE.givers.names : ''}\n${hebText(today)}\n\n*${g.title}*\n${g.share.split('\n\n')[0]}\n\nללימוד המלא, בערך 5 דקות:\n${HOME}`);
 }
 $('sendDay').onclick = sendDay;
 
