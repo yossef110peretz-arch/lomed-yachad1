@@ -170,7 +170,7 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .reader .meter{position:absolute;inset-inline:0;bottom:0;height:4px;background:#ffffff2e}
 .reader .meter i{background:var(--sun)}
 #main{display:none}
-.reading .sky,.reading .stripes,.reading .plan,.reading .side,.reading .memorial{display:none}
+.reading .sky,.reading .stripes,.reading .plan,.reading .side,.reading .buy,.reading .memorial{display:none}
 .reading #main{display:block}
 .reading .layout{display:block;max-width:760px;padding-block:1.25rem 3rem}
 #main>*{display:none}#main>.now{display:block}
@@ -188,6 +188,13 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .life dl{margin:1.4rem 0 0;border-top:1px solid var(--line)}
 .life dl div{display:grid;grid-template-columns:4.5rem 1fr;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .life dt{font:800 1.2rem/1.5 var(--serif);color:var(--blue)}.life dd{margin:0}
+.buy{background:var(--sheet);text-align:center;padding:2.5rem 1.1rem}
+.buy h2{font:800 clamp(1.7rem,7vw,2.3rem)/1.2 var(--serif);text-wrap:balance}
+.buy p{margin:.7rem auto 0;max-width:34rem}
+.buy .price{font:800 1.5rem/1.4 var(--serif);color:var(--blue)}
+.buy a{display:block;max-width:26rem;margin:1.1rem auto 0;background:var(--sun);color:#0e2747;font-weight:800;font-size:1.2rem;padding:1rem;border-radius:12px;text-decoration:none}
+.buy a.tel{background:none;color:var(--blue);padding:.6rem;margin-top:.4rem;font-size:1.1rem}
+.demo a{color:inherit}
 .demo{background:#f0c23b;color:#0e2747;text-align:center;font-weight:700;padding:.5rem 1rem;font-size:.98rem}
 
 .memorial{background:var(--deep);color:#fff;padding:2.75rem 0 calc(2.5rem + env(safe-area-inset-bottom));text-align:center}
