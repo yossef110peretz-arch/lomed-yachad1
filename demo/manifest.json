@@ -1,0 +1,33 @@
+{
+ "id": "/lomed-yachad1/demo/",
+ "name": "לזכר סבא שאול",
+ "short_name": "לזכר סבא שאול",
+ "description": "אתר הנצחה לדוגמה: סיפור חיים, נר זיכרון ולימוד יומי של 5 דקות לכל המשפחה.",
+ "start_url": "/lomed-yachad1/demo/",
+ "scope": "/lomed-yachad1/demo/",
+ "display": "standalone",
+ "background_color": "#0e2747",
+ "theme_color": "#0e2747",
+ "dir": "rtl",
+ "lang": "he",
+ "icons": [
+  {
+   "src": "app-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 // תמיד מביא את הגרסה החדשה; העותק השמור משמש רק כשאין חיבור
-const CACHE = 'lomdim-v6';
+const ID = 'lomed-yachad1:', CACHE = ID + 'v7';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith(ID) && k !== CACHE) || k.startsWith('lomdim-v')).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);

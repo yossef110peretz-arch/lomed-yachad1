@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>לומדים יחד | לימוד תורה יומי</title>
-<meta name="description" content="הלימוד היומי במקום אחד: הלכה, פרשת השבוע עם רש״י, משנה, גמרא, מסילת ישרים עם פירוש ותהילים. עם זמני היום לעיר שלך.">
+<title>לומדים יחד | לימוד יומי לעילוי נשמת יוסף פרץ ז״ל</title>
+<meta name="description" content="לימוד תורה יומי של 5 דקות, בשפה פשוטה, לעילוי נשמת יוסף פרץ בר עיישה ז״ל.">
 <meta name="theme-color" content="#0e2747">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="לומדים יחד">
-<meta property="og:description" content="הלכה, פרשה, משנה, גמרא, מסילת ישרים ותהילים. לימוד קצר לכל יום.">
-<link rel="manifest" href="manifest.json?v=4">
+<meta property="og:title" content="לומדים יחד | לימוד יומי לעילוי נשמת יוסף פרץ ז״ל">
+<meta property="og:description" content="לימוד תורה יומי של 5 דקות, בשפה פשוטה, לעילוי נשמת יוסף פרץ בר עיישה ז״ל.">
+<link rel="manifest" href="manifest.json?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="לומדים יחד">
 <link rel="apple-touch-icon" href="app-192.png">
@@ -54,20 +54,28 @@ a{color:var(--blue)}
 .tools button{min-width:44px;height:44px;border:1px solid #ffffff4d;background:#ffffff14;border-radius:10px;font-weight:700;display:grid;place-items:center}
 .tools button:hover{background:#ffffff2e}
 .tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.soul{display:flex;align-items:center;gap:1.1rem;padding-block:1rem 1.4rem;border-bottom:1px solid #ffffff33}
-.soul h1{font:800 clamp(1.9rem,8vw,3.4rem)/1.12 var(--serif);margin:.15rem 0 .35rem;text-wrap:balance}
+.brand{color:#fff;text-decoration:none}
+.soul{display:flex;align-items:center;gap:1.1rem;padding-block:.75rem 1.1rem}
+.soul h1{font:800 clamp(1.9rem,8vw,3.2rem)/1.12 var(--serif);margin:.15rem 0 .35rem;text-wrap:balance}
 .soul p{color:#e4edf8;font-size:1.05rem;line-height:1.45}
-.soul a{color:#fff;font-size:.98rem;display:inline-block;padding:.35rem 0}
+.pic{flex:none;position:relative}
+.pic img{display:block;width:112px;height:140px;object-fit:cover;object-position:50% 20%;border-radius:56px 56px 12px 12px;border:3px solid #ffffffd9}
+.pic img + .candle{position:absolute;width:34px;bottom:-10px;inset-inline-end:-10px}
+.start{display:block;text-align:center;background:var(--sun);color:#0e2747;font:800 1.3rem/1.2 var(--sans);text-decoration:none;padding:1.05rem;border-radius:12px;max-width:26rem}
+.start:hover{background:#ffd45e}
+.mins{margin-top:.55rem;color:#e4edf8;font-size:1rem}
+.date{padding-block:1.1rem .3rem;font-size:1.05rem;color:#e4edf8;line-height:1.55}
+.date b{font:700 1.3rem/1.4 var(--serif);color:#fff;margin-inline-end:.35rem}
+.date .shabbat{display:block}
+.zman{border-top:1px solid #ffffff33;margin-top:.7rem;padding-bottom:.5rem}
+.zman summary{color:#fff;min-height:52px}
+.zman[open]{padding-bottom:1.5rem}
+.zman .arc,.zman .times,.zman .city{max-width:560px;margin-inline:auto}
 .candle{width:62px;flex:none;overflow:visible}
 .glow{opacity:.2;transform-origin:24px 24px;animation:glow 3.2s ease-in-out infinite}
 .flame{transform-origin:24px 34px;animation:flame 2.6s ease-in-out infinite}
 @keyframes flame{0%,100%{transform:scale(1)}30%{transform:scale(.96,1.05) rotate(-1.5deg)}65%{transform:scale(1.03,.97) rotate(1.5deg)}}
 @keyframes glow{0%,100%{opacity:.16}50%{opacity:.28}}
-.soul.today{background:#ffffff14;margin-inline:-1.125rem;padding-inline:1.125rem}
-.skygrid{display:grid;gap:.5rem;padding-block:1.25rem 2rem}
-.date h2{font:800 clamp(1.9rem,7.5vw,3.2rem)/1.1 var(--serif);text-wrap:balance}
-.date p{font-size:1.15rem;margin-top:.6rem;color:#e4edf8}
-.date .shabbat{font-size:1rem;margin-top:.25rem}
 .arc{display:block;width:100%;height:auto;max-width:560px;margin-inline:auto;overflow:visible}
 .arc text{font:600 13px var(--sans);fill:#fff;text-anchor:middle}
 .times{display:grid;grid-template-columns:repeat(5,1fr);margin:.25rem 0 0;padding:0;text-align:center}
@@ -138,11 +146,49 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .foot button{min-height:48px;padding:.4rem 1.2rem;border-radius:10px;font-weight:700;border:1px solid var(--line);background:none}
 .foot .finish{background:var(--blue);border-color:var(--blue);color:var(--sheet);flex:1 1 12rem}
 .foot .finish[aria-pressed=true]{background:none;color:var(--ok);border-color:var(--ok)}
-.closing{padding:1.5rem 0;text-align:center}
-.closing h2{font:800 1.5rem/1.3 var(--serif)}
-.closing .src{margin-inline:auto}
-.extra{font:800 1.75rem/1.2 var(--serif);margin:1rem 0 1.2rem}
+.side{display:grid;gap:1.25rem;align-content:start}
+.who{display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:center;background:var(--sheet);color:inherit;text-decoration:none;padding:1.1rem;border-radius:52px 14px 14px 14px}
+[dir=rtl] .who{border-radius:14px 62px 14px 14px}
+.who[hidden]{display:none}
+.who img{width:96px;height:118px;object-fit:cover;object-position:50% 20%;border-radius:48px 48px 8px 8px}
+.who b{display:block;font:800 1.4rem/1.25 var(--serif)}
+.who span span{color:var(--soft);display:block;margin-top:.2rem;line-height:1.5}
+.who em{font-style:normal;font-weight:700;color:var(--blue);display:block;margin-top:.4rem}
+.family{background:var(--tint);padding:1.3rem 1.25rem;border-radius:14px}
+.family h2{font:800 1.5rem/1.2 var(--serif)}
+.family p{margin-top:.45rem}
+.count{font-weight:700;color:var(--ok);font-size:1.12rem}
+.count[hidden]{display:none}
+.family button,.closing button{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--blue);color:var(--sheet);font-weight:700;margin-top:.9rem}
+.reader{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}
+.reader[hidden]{display:none}
+.reader .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px;gap:.5rem;position:relative}
+.reader a,.reader button{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-self:start;text-decoration:none}
+.reader button{justify-self:end;border:1px solid #ffffff66;background:none;border-radius:10px;padding:.2rem .9rem}
+.reader button[hidden]{display:none}
+.reader .back::before{content:"";width:10px;height:10px;border:solid;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);margin-inline-end:.6rem}
+.reader .meter{position:absolute;inset-inline:0;bottom:0;height:4px;background:#ffffff2e}
+.reader .meter i{background:var(--sun)}
+#main{display:none}
+.reading .sky,.reading .stripes,.reading .plan,.reading .side,.reading .memorial{display:none}
+.reading #main{display:block}
+.reading .layout{display:block;max-width:760px;padding-block:1.25rem 3rem}
+#main>*{display:none}#main>.now{display:block}
+.closing{padding:1rem 0;text-align:center}
+.closing .candle{width:92px;margin:1rem auto .5rem;display:block}
+.closing h2{font:800 clamp(1.8rem,7vw,2.3rem)/1.2 var(--serif)}
+.closing>p{margin-top:.5rem}
+.closing .src{margin:1.4rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line)}
 .closing small{color:var(--soft);font-size:.95rem}
+.closing .home{display:inline-flex;align-items:center;min-height:48px;font-weight:700;margin-top:.5rem}
+.life img{display:block;width:min(260px,70%);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;margin:0 auto 1.3rem;border-radius:130px 130px 14px 14px}
+.life h2,.life .ref{text-align:center}
+.life p.t{margin-top:1rem;font-size:calc(1.18rem*var(--fs));line-height:1.75}
+.life blockquote{margin:1.6rem 0;padding:1.2rem 1.3rem;background:var(--tint);border-radius:14px;font:700 calc(1.5rem*var(--fs))/1.5 var(--serif);text-align:center}
+.life dl{margin:1.4rem 0 0;border-top:1px solid var(--line)}
+.life dl div{display:grid;grid-template-columns:4.5rem 1fr;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.life dt{font:800 1.2rem/1.5 var(--serif);color:var(--blue)}.life dd{margin:0}
+.demo{background:#f0c23b;color:#0e2747;text-align:center;font-weight:700;padding:.5rem 1rem;font-size:.98rem}
 
 .memorial{background:var(--deep);color:#fff;padding:2.75rem 0 calc(2.5rem + env(safe-area-inset-bottom));text-align:center}
 .memorial h2{font:700 1.35rem/1.4 var(--serif)}
@@ -155,15 +201,14 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 
 @media(min-width:900px){
   .candle{width:84px}
-  .soul{gap:1.75rem;padding-block:1.25rem 1.75rem}
-  .skygrid{grid-template-columns:1fr 1.15fr;align-items:end;gap:2rem;padding-block:1.5rem 2.5rem}
-  .date{padding-bottom:2rem}
-  .layout{grid-template-columns:320px minmax(0,1fr);gap:3rem;padding-top:3rem}
-  .plan{position:sticky;top:1.5rem;align-self:start}
-  .study{padding:2.4rem 2.75rem 2rem;margin-bottom:2rem}
+  .pic img{width:176px;height:220px;border-radius:88px 88px 14px 14px}
+  .pic img + .candle{width:46px}
+  .soul{gap:2rem;padding-block:1.25rem 1.5rem}
+  .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3.5rem;padding-top:3rem}
+  .study{padding:2.4rem 2.75rem 2rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-@media print{.sky .tools,.plan,.foot,.city,.toast{display:none}.study{break-inside:avoid}}
+@media print{.reader,.foot,.toast{display:none}.study{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -171,7 +216,7 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 <header class="sky" id="sky">
   <div class="wrap">
     <div class="bar">
-      <span class="brand">לומדים יחד</span>
+      <a class="brand" href="#">לומדים יחד</a>
       <div class="tools">
         <button id="bigger" aria-label="הגדלת הטקסט">א+</button>
         <button id="smaller" aria-label="הקטנת הטקסט">א-</button>
@@ -179,30 +224,33 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
       </div>
     </div>
     <section class="soul" aria-label="לעילוי נשמת">
-      <svg class="candle" viewBox="0 0 48 84" aria-hidden="true"><ellipse class="glow" cx="24" cy="24" rx="23" ry="23" fill="#f0c23b"/><path class="flame" d="M24 4c7 10 10 15 10 21a10 10 0 0 1-20 0c0-6 3-11 10-21z" fill="#f0c23b"/><path class="flame" d="M24 17c3 5 4.500 7 4.500 10a4.500 4.500 0 0 1-9 0c0-3 1.500-5 4.500-10z" fill="#fff"/><path d="M24 34v7" stroke="#14233a" stroke-width="2"/><path d="M9 40h30v36a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#fff"/><path d="M9 52h30" stroke="#1a5ca6" stroke-width="3"/><path d="M9 58h30" stroke="#1a5ca6"/></svg>
+      <div class="pic" id="pic"><svg class="candle" viewBox="0 0 48 84" aria-hidden="true"><ellipse class="glow" cx="24" cy="24" rx="23" ry="23" fill="#f0c23b"/><path class="flame" d="M24 4c7 10 10 15 10 21a10 10 0 0 1-20 0c0-6 3-11 10-21z" fill="#f0c23b"/><path class="flame" d="M24 17c3 5 4.500 7 4.500 10a4.500 4.500 0 0 1-9 0c0-3 1.500-5 4.500-10z" fill="#fff"/><path d="M24 34v7" stroke="#14233a" stroke-width="2"/><path d="M9 40h30v36a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" fill="#fff"/><path d="M9 52h30" stroke="#1a5ca6" stroke-width="3"/><path d="M9 58h30" stroke="#1a5ca6"/></svg></div>
       <div>
         <p>הלימוד לעילוי נשמת</p>
         <h1 id="soulName"></h1>
         <p id="soulDay"></p>
-        <a href="#memorial">ולעילוי נשמת בני המשפחה</a>
       </div>
     </section>
-    <div class="skygrid">
-      <div class="date">
-        <h2 id="heb"></h2>
-        <p id="greg"></p>
-        <p class="shabbat" id="shabbat"></p>
-      </div>
-      <div>
-        <svg class="arc" id="arc" viewBox="0 0 400 178" role="img" aria-label="מהלך השמש היום"></svg>
-        <dl class="times" id="times"></dl>
-        <label class="city">הזמנים לפי העיר <select id="city"></select></label>
-      </div>
-    </div>
+    <a class="start" id="start" href="#halacha">התחלת הלימוד</a>
+    <p class="mins" id="mins"></p>
+    <div class="date"><b id="heb"></b> <span id="greg"></span><span class="shabbat" id="shabbat"></span></div>
+    <details class="zman"><summary id="zmanSum">זמני היום</summary>
+      <svg class="arc" id="arc" viewBox="0 0 400 178" role="img" aria-label="מהלך השמש היום"></svg>
+      <dl class="times" id="times"></dl>
+      <label class="city">הזמנים לפי העיר <select id="city"></select></label>
+    </details>
   </div>
 </header>
 <div class="stripes"></div>
 
+<div class="reader" id="reader" hidden>
+  <div class="wrap">
+    <a href="#" class="back">חזרה</a>
+    <span id="readerPos"></span>
+    <button id="listen" hidden>השמעה</button>
+    <div class="meter"><i id="meter2"></i></div>
+  </div>
+</div>
 <div class="wrap layout">
   <nav class="plan" aria-label="סדר הלימוד">
     <h2 id="planTitle">הלימוד להיום</h2>
@@ -212,8 +260,17 @@ details[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
     <ol id="plan"></ol>
     <h3 class="moreT">למי שרוצה להוסיף</h3>
     <ol id="more"></ol>
-    <button id="install" hidden>התקנת האפליקציה בטלפון</button>
   </nav>
+  <aside class="side">
+    <a class="who" id="who" href="#person" hidden></a>
+    <section class="family">
+      <h2>לומדים יחד</h2>
+      <p class="count" hidden></p>
+      <p>שלחו בבוקר את הלימוד היומי לקבוצת המשפחה. ההודעה כבר כתובה, נשאר רק לבחור קבוצה.</p>
+      <button id="sendDay">שליחה לקבוצת המשפחה</button>
+    </section>
+    <button id="install" hidden>התקנת האפליקציה בטלפון</button>
+  </aside>
   <main id="main"></main>
 </div>
 
@@ -255,8 +312,8 @@ const CITIES = { // רוחב, אורך, דקות הדלקת נרות לפני ה
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = {
-  get(k, d){ try { const v = localStorage.getItem('ly-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem('ly-' + k, JSON.stringify(v)); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem("ly-" + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("ly-" + k, JSON.stringify(v)); } catch(e){} }
 };
 
 /* ===== תאריך עברי ===== */
@@ -329,8 +386,9 @@ function sun(d, lat, lng){
 const TF = new Intl.DateTimeFormat('he-IL', {hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jerusalem'});
 const hm = t => TF.format(t);
 
-/* ===== ההנצחה. כדי להתאים את האתר למשפחה אחרת, משנים כאן ===== */
-const SOUL = {name:'יוסף פרץ בר עיישה ז״ל', first:'יוסף', day:25, month:'Kislev'};
+/* ===== ההנצחה. כדי להתאים את האתר למשפחה אחרת, משנים רק כאן ===== */
+const SITE = {"id": "lomed-yachad1", "soul": {"name": "יוסף פרץ בר עיישה ז״ל", "first": "יוסף", "day": 25, "month": "Kislev"}, "bio": null};
+const SOUL = SITE.soul;
 function yahrzeit(from){
   for (let i = 0; i < 400; i++){ const d = noon(from, i), h = heb(d); if (h.day === SOUL.day && h.month === SOUL.month) return [d, i]; }
 }
@@ -338,14 +396,14 @@ function soul(){
   const [d, left] = yahrzeit(today), g = d.toLocaleDateString('he-IL', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const hd = `${geresh(letters(SOUL.day))} ב${MONTHS[SOUL.month]}`;
   $('soulName').textContent = SOUL.name;
-  $('soulDay').textContent = left === 0 ? `היום, ${hd}, יום האזכרה. יהי זכרו ברוך.` : left === 1 ? `הערב נכנס ${hd}, יום האזכרה.` : `יום הפטירה: ${hd}. ${left <= 30 ? `האזכרה בעוד ${left} ימים, ${g}` : `האזכרה הבאה: ${g}`}.`;
-  document.querySelector('.soul').classList.toggle('today', left < 2);
+  $('soulDay').textContent = left === 0 ? `היום, ${hd}, יום האזכרה. יהי ${SOUL.f ? 'זכרה' : 'זכרו'} ברוך.` : left === 1 ? `הערב נכנס ${hd}, יום האזכרה.` : `יום הפטירה: ${hd}. ${left <= 30 ? `האזכרה בעוד ${left} ימים, ${g}` : `האזכרה הבאה: ${g}`}.`;
+  if (SOUL.photo) $('pic').insertAdjacentHTML('afterbegin', $('pic').querySelector('img') ? '' : `<img src="${SOUL.photo}" alt="${esc(SOUL.photoAlt || SOUL.name)}" width="400" height="500">`);
 }
 // תהילים קי״ט לפי אותיות השם, ואחריהן אותיות "נשמה"
 function nameLetters(){
   const AB = 'אבגדהוזחטיכלמנסעפצקרשת', F = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
   const part = w => [...w].map(c => { const i = AB.indexOf(F[c] || c); return `<details class="psalm"><summary>אות ${F[c] || c}</summary><p class="src nikud">${DATA.th[118].slice(i*8, i*8+8).map((x,k) => `<span class="v">${letters(i*8+k+1)}</span>${esc(x)}`).join(' ')}</p></details>`; }).join('');
-  return `<article class="study" id="name"><h2>לימוד לזכרו</h2><p class="ref">תהילים פרק קיט, לפי אותיות השם</p><p class="easy">נוהגים לומר פסוקים שמתחילים באותיות שמו של הנפטר, ואחריהם את אותיות המילה "נשמה". מתאים במיוחד ליום האזכרה ולעלייה לקבר.</p><h3>${SOUL.first}</h3>${part(SOUL.first)}<h3>נשמה</h3>${part('נשמה')}</article>`;
+  return `<article class="study" id="name"><h2>לימוד ${SOUL.f ? 'לזכרה' : 'לזכרו'}</h2><p class="ref">תהילים פרק קיט, לפי אותיות השם</p><p class="easy">נוהגים לומר פסוקים שמתחילים באותיות שמו של הנפטר, ואחריהם את אותיות המילה "נשמה". מתאים במיוחד ליום האזכרה ולעלייה לקבר.</p><h3>${SOUL.first}</h3>${part(SOUL.first)}<h3>נשמה</h3>${part('נשמה')}</article>`;
 }
 
 /* ===== מצב ===== */
@@ -377,6 +435,7 @@ function sky(){
   }
   g += `<path d="M4 ${Y}H396" stroke="#fff" stroke-width="1.5"/>`;
   $('arc').innerHTML = g;
+  $('zmanSum').textContent = after ? `זמני היום: צאת הכוכבים ${hm(z.stars)}` : `זמני היום: שקיעה ${hm(z.set)}`;
   const list = [['עלות השחר',z.alot],['הנץ החמה',z.rise],['חצות היום',z.noon],['שקיעה',z.set],['צאת הכוכבים',z.stars]];
   const n = list.findIndex(x => x[1] > now);
   $('times').innerHTML = list.map((x,i) => `<div class="${i === n ? 'next' : ''}"><dt>${x[0]}</dt><dd>${hm(x[1])}</dd></div>`).join('');
@@ -431,6 +490,7 @@ function build(d){
 }
 
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const CANDLE = document.querySelector('.candle').outerHTML;
 let items = [];
 function render(){
   const d = noon(today, offset);
@@ -441,42 +501,104 @@ function render(){
     <h2>${esc(x.name)}</h2><p class="ref">${esc(x.ref)}</p>${x.title ? `<h3>${esc(x.title)}</h3>` : ''}${x.html}
     <div class="foot"><button class="finish" data-id="${x.id}"></button><button class="share" data-id="${x.id}">שיתוף</button></div></article>`;
   $('main').innerHTML = items.filter(x => x.id !== 'tehillim').map(card).join('')
-    + (() => { const b = BLESS[d.getDay()]; return `<section class="closing"><h2>תפילה לסיום</h2><p class="src nikud">${esc(DATA.th[b[0]-1][b[1]-1])}</p><small>תהילים ${letters(b[0])}, ${letters(b[1])}</small></section>`; })()
-    + '<h2 class="extra">למי שרוצה להוסיף</h2>' + card(items[5]) + nameLetters();
-  marks();
+    + (() => { const b = BLESS[d.getDay()]; return `<section class="closing" id="done">${CANDLE}<h2>יישר כוח!</h2><p>סיימת את הלימוד להיום. יהי הלימוד לעילוי נשמת ${esc(SOUL.name)}.</p><p class="count" hidden></p><button data-send>שליחה לקבוצת המשפחה</button><p class="src nikud">${esc(DATA.th[b[0]-1][b[1]-1])}</p><small>תהילים ${letters(b[0])}, ${letters(b[1])}</small><br><a class="home" href="#">חזרה לעמוד הראשי</a></section>`; })()
+    + card(items[5]) + nameLetters() + life();
+  marks(); showCount(); route();
 }
 function marks(){
   const done = log[key(noon(today, offset))] || [], core = items.slice(0,5), did = core.filter(x => done.includes(x.id)).length;
   const row = x => `<li class="${done.includes(x.id) ? 'done' : ''}"><a href="#${x.id}"><span class="tick">${TICK}</span><span><b>${esc(x.name)}${done.includes(x.id) ? '<span class="skip"> הושלם</span>' : ''}</b><small>${esc(x.title || x.ref)}</small></span></a></li>`;
   $('plan').innerHTML = core.map(row).join('');
-  $('more').innerHTML = row(items[5]) + `<li><a href="#name"><span></span><span><b>לימוד לזכרו</b><small>תהילים לפי אותיות השם ${SOUL.first}</small></span></a></li>`;
+  $('more').innerHTML = row(items[5]) + `<li><a href="#name"><span></span><span><b>לימוד ${SOUL.f ? 'לזכרה' : 'לזכרו'}</b><small>תהילים לפי אותיות השם ${SOUL.first}</small></span></a></li>`;
   document.querySelectorAll('.finish').forEach(b => { const on = done.includes(b.dataset.id); b.setAttribute('aria-pressed', on); const n = core.findIndex(x => x.id === b.dataset.id); b.textContent = on ? 'הושלם' : n >= 0 && n < 4 ? 'סיימתי, ללימוד הבא' : 'סיימתי ללמוד'; });
-  $('meter').style.width = did/core.length*100 + '%';
+  $('meter').style.width = $('meter2').style.width = did/core.length*100 + '%';
+  const nx = core.find(x => !done.includes(x.id));
+  $('start').textContent = !did ? 'התחלת הלימוד' : nx ? 'המשך הלימוד' : 'סיימת להיום. לצפייה שוב';
+  $('start').href = '#' + (nx || core[0]).id;
   let streak = 0, i = (log[key(today)] || []).length ? 0 : -1;
   while ((log[key(noon(today, i))] || []).length){ streak++; i--; }
   const left = core.length - did, mins = Math.round(core.reduce((t,x) => t + x.min, 0));
+  $('mins').textContent = nx ? `${left === 1 ? 'נשאר לימוד אחד' : left + ' לימודים קצרים'}, בערך ${Math.max(1, Math.round(core.filter(x => !done.includes(x.id)).reduce((t,x) => t + x.min, 0)))} דקות` : 'יישר כוח!';
   $('status').textContent = !left ? 'סיימת את כל הלימוד. יישר כוח!' : (did ? `סיימת ${did} מתוך ${core.length}.` : `${core.length} לימודים קצרים, בערך ${mins} דקות.${noon(today, offset).getDay() === 6 ? ' בשבת חוזרים על הלימוד של יום שישי.' : ''}`) + (streak > 1 ? ` ${streak} ימי לימוד ברצף.` : '');
 }
 let tt;
 function toast(m){ $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2400); }
 
-$('main').addEventListener('click', async e => {
+/* ===== מי היה ===== */
+function life(){
+  const b = SITE.bio; if (!b) return '';
+  return `<article class="study life" id="person">${SOUL.photo ? `<img src="${SOUL.photo}" alt="${esc(SOUL.photoAlt || SOUL.name)}">` : ''}<h2>${esc(b.title)}</h2><p class="ref">${esc(b.years)}</p>${b.text.map(t => `<p class="t">${esc(t)}</p>`).join('')}<blockquote>${esc(b.quote)}</blockquote><dl>${b.dates.map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></article>`;
+}
+if (SITE.bio){ $('who').hidden = false; $('who').innerHTML = `${SOUL.photo ? `<img src="${SOUL.photo}" alt="">` : ''}<span><b>${esc(SITE.bio.title)}</b><span>${esc(SITE.bio.short)}</span><em>לקריאת הסיפור</em></span>`; }
+
+/* ===== מסך אחד בכל פעם ===== */
+function route(){
+  const id = location.hash.slice(1), el = id && $('main').querySelector(':scope > #' + CSS.escape(id));
+  hush();
+  document.body.classList.toggle('reading', !!el); $('reader').hidden = !el;
+  [...$('main').children].forEach(x => x.classList.toggle('now', x === el));
+  if (!el){ if (id === 'memorial') $('memorial').scrollIntoView(); return; }
+  const i = items.findIndex(x => x.id === id);
+  $('readerPos').textContent = i >= 0 && i < 5 ? `${i+1} מתוך 5` : '';
+  $('listen').hidden = !voice() || id === 'done' || id === 'name';
+  scrollTo({top:0, behavior:'instant'});
+}
+addEventListener('hashchange', route);
+
+/* ===== השמעה בקול, אם בטלפון יש קול בעברית ===== */
+const TTS = window.speechSynthesis;
+const voice = () => TTS && TTS.getVoices().find(v => /^(he|iw)/i.test(v.lang));
+let talk = 0;
+function hush(){ talk++; if (TTS) TTS.cancel(); $('listen').textContent = 'השמעה'; }
+$('listen').onclick = () => {
+  if ($('listen').textContent !== 'השמעה') return hush();
+  hush(); const me = ++talk, el = $('main').querySelector('.now'); if (!el) return;
+  const text = [...el.querySelectorAll('h2,h3,.easy,.deep p,.act,.src,.t,blockquote')].filter(x => !x.closest('details:not([open])')).map(x => x.innerText).join('. ').replace(/[\u0591-\u05af]/g,'').replace(/ה׳/g,'השם').replace(/\s+/g,' ');
+  const parts = text.match(/[^.?!:]+[.?!:]*/g) || []; $('listen').textContent = 'עצירה';
+  const say = i => { if (me !== talk) return; if (i >= parts.length) return hush();
+    const u = new SpeechSynthesisUtterance(parts[i]); u.lang = 'he-IL'; u.voice = voice(); u.rate = .92; u.onend = u.onerror = () => say(i+1); TTS.speak(u); };
+  say(0);
+};
+if (TTS) TTS.addEventListener('voiceschanged', () => { const e = $('main').querySelector('.now'); if (e) $('listen').hidden = !voice() || e.id === 'done' || e.id === 'name'; });
+
+/* ===== כמה למדו היום. נשלח רק מספר, בלי שם ובלי פרטים. אם השירות לא זמין, השורה פשוט לא מופיעה ===== */
+const COUNT = 'https://abacus.jasoncameron.dev/';
+async function count(kind){
+  if (location.protocol !== 'https:') return 0;
+  try { const r = await fetch(`${COUNT}${kind}/${SITE.id}/${key(today)}`, {cache:'no-store', referrerPolicy:'no-referrer'}); return r.ok ? (await r.json()).value || 0 : 0; } catch(e){ return 0; }
+}
+let learned = 0;
+function showCount(){ document.querySelectorAll('.count').forEach(x => { x.hidden = !learned; x.textContent = learned === 1 ? 'לומד אחד למד היום' : `${learned} לומדים למדו היום`; }); }
+async function joined(){
+  if (store.get('counted','') === key(today)) return;
+  store.set('counted', key(today)); learned = await count('hit') || learned; showCount();
+}
+async function refresh(){ learned = await count('get'); showCount(); }
+
+const HOME = location.href.split('#')[0].split('?')[0];
+async function send(text){
+  if (navigator.share){ try { await navigator.share({text}); } catch(e){} }
+  else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+function sendDay(){
+  const L = build(today), g = L[3];
+  send(`הלימוד היומי לעילוי נשמת ${SOUL.name}\n${hebText(today)}\n\n*${g.title}*\n${g.share.split('\n\n')[0]}\n\nללימוד המלא, בערך 5 דקות:\n${HOME}`);
+}
+$('sendDay').onclick = sendDay;
+
+$('main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if ('send' in b.dataset) return sendDay();
   const x = items.find(i => i.id === b.dataset.id); if (!x) return;
-  if (b.classList.contains('finish')){
-    const k = key(noon(today, offset)), a = log[k] || [];
-    log[k] = a.includes(x.id) ? a.filter(i => i !== x.id) : [...a, x.id];
-    store.set('log', log); marks();
-    const i = items.indexOf(x), all = items.slice(0,5).every(y => log[k].includes(y.id));
-    if (log[k].includes(x.id) && i < 5){
-      if (all){ toast('סיימת את הלימוד להיום. יישר כוח!'); document.querySelector('.closing').scrollIntoView(); }
-      else if (i < 4) $(items[i+1].id).scrollIntoView();
-    }
-  } else {
-    const url = location.href.split('#')[0], text = `${x.name}\n${x.ref}\n\n${x.share}`;
-    if (navigator.share){ try { await navigator.share({title:'לומדים יחד', text, url}); } catch(err){} }
-    else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n\n' + url), '_blank', 'noopener');
-  }
+  if (b.classList.contains('share')) return send(`${x.name}\n${x.ref}\n\n${x.share}\n\n${HOME}`);
+  const k = key(noon(today, offset)), a = log[k] || [], i = items.indexOf(x);
+  if (a.includes(x.id)) log[k] = a.filter(y => y !== x.id);
+  else { log[k] = [...a, x.id]; joined(); }
+  store.set('log', log); marks();
+  if (!log[k].includes(x.id)) return;
+  if (i === 5) return void (location.hash = '');
+  const nx = items.slice(0,5).find(y => !log[k].includes(y.id));
+  location.hash = nx ? (items[i+1] && i < 4 && !log[k].includes(items[i+1].id) ? items[i+1].id : nx.id) : 'done';
 });
 $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ offset = +b.dataset.d; render(); } });
 $('city').innerHTML = Object.keys(CITIES).map(c => `<option${c === city ? ' selected' : ''}>${c}</option>`).join('');
@@ -493,8 +615,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('i
 addEventListener('appinstalled', () => { $('install').hidden = true; toast('האפליקציה הותקנה'); });
 $('install').onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $('install').hidden = true; };
 
-paint(); size(fs); soul(); sky(); render();
-function tick(){ const t = noon(new Date()); if (+t !== +today){ today = t; offset = 0; soul(); render(); } sky(); }
+paint(); size(fs); soul(); sky(); render(); refresh();
+function tick(){ const t = noon(new Date()); if (+t !== +today){ today = t; offset = 0; soul(); render(); refresh(); } sky(); }
 setInterval(tick, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
