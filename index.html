@@ -571,9 +571,9 @@ let learned = 0;
 function showCount(){ document.querySelectorAll('.count').forEach(x => { x.hidden = !learned; x.textContent = learned === 1 ? 'לומד אחד למד היום' : `${learned} לומדים למדו היום`; }); }
 let sending = false;
 async function joined(){
-  if (sending || store.get('counted','') === key(today)) return;
+  if (sending || store.get('counted-day','') === key(today)) return;
   sending = true; const k = key(today), n = await count('hit'); sending = false;
-  if (n){ store.set('counted', k); learned = n; showCount(); }
+  if (n){ store.set('counted-day', k); learned = n; showCount(); }
 }
 async function refresh(){
   if ((log[key(today)] || []).length) await joined();
